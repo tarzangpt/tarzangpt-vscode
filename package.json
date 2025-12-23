@@ -1,0 +1,118 @@
+{
+  "name": "tarzangpt-vscode",
+  "displayName": "TarzanGPT",
+  "description": "Generate UML and workflow diagrams directly in VS Code using AI",
+  "version": "0.1.0",
+  "publisher": "tarzangpt",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "diagram",
+    "uml",
+    "mermaid",
+    "flowchart",
+    "sequence diagram",
+    "ai"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onCommand:tarzangpt.generateFromSelection",
+    "onCommand:tarzangpt.generateFromFile",
+    "onCommand:tarzangpt.generateCustom"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tarzangpt.generateFromSelection",
+        "title": "TarzanGPT: Generate Diagram from Selection"
+      },
+      {
+        "command": "tarzangpt.generateFromFile",
+        "title": "TarzanGPT: Generate Diagram from Current File"
+      },
+      {
+        "command": "tarzangpt.generateCustom",
+        "title": "TarzanGPT: Generate Custom Diagram"
+      }
+    ],
+    "configuration": {
+      "title": "TarzanGPT",
+      "properties": {
+        "tarzangpt.apiToken": {
+          "type": "string",
+          "default": "",
+          "description": "API token from tarzangpt.com",
+          "order": 1
+        },
+        "tarzangpt.apiUrl": {
+          "type": "string",
+          "default": "https://tarzangpt.com",
+          "description": "TarzanGPT API URL",
+          "order": 2
+        },
+        "tarzangpt.defaultDiagramType": {
+          "type": "string",
+          "default": "flowchart",
+          "enum": [
+            "flowchart",
+            "sequence",
+            "class",
+            "er",
+            "gantt",
+            "state"
+          ],
+          "description": "Default diagram type for generation",
+          "order": 3
+        },
+        "tarzangpt.autoPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically show diagram preview after generation",
+          "order": 4
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "tarzangpt.generateFromSelection",
+          "when": "editorHasSelection",
+          "group": "tarzangpt@1"
+        },
+        {
+          "command": "tarzangpt.generateFromFile",
+          "group": "tarzangpt@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "axios": "^1.6.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tarzangpt/tarzangpt-vscode"
+  },
+  "license": "MIT"
+}
