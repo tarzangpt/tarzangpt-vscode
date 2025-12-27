@@ -137,10 +137,7 @@ function login(username, password) {
 
 - Each TarzanGPT account gets **10 free credits per month**
 - Each diagram generation uses **1 credit**
-- Credits reset on the 1st of each month
-- Admin accounts have unlimited credits
-
-Check your remaining credits in the notification after each generation!
+- Check your remaining credits in the notification after each generation
 
 ## Troubleshooting
 
@@ -150,8 +147,7 @@ Check your remaining credits in the notification after each generation!
 
 ### "Insufficient Credits"
 - You've used all 10 credits for this month
-- Credits reset on the 1st of next month
-- Contact support for premium plans
+- Contact support at [tarzangpt.com/contact](https://tarzangpt.com/contact) for assistance
 
 ### "Failed to generate diagram"
 - Check your internet connection
